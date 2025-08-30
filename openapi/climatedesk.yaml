@@ -1,0 +1,565 @@
+openapi: 3.0.3
+info:
+  title: ClimateDesk API
+  description: |
+    Hyper-local climate hazard monitoring and alerting system.
+
+    This API provides real-time access to climate alerts, area information, and administrative functions.
+
+    ## Authentication
+
+    Most endpoints are public-read. Write operations require OIDC bearer tokens with appropriate roles:
+    - **public**: Read-only access to alerts and areas
+    - **official**: Can create/override alerts and trigger dry-runs
+    - **ngo**: Can create/override alerts
+
+    ## Rate Limiting
+
+    Public endpoints are rate limited. Consider using WSO2 API Manager throttling tiers:
+    - **Free**: 100 requests/minute
+    - **Gold**: 1000 requests/minute (requires subscription)
+
+  version: 1.0.0
+  contact:
+    name: ClimateDesk Support
+    url: https://github.com/climatedesk/climatedesk
+  license:
+    name: MIT
+    url: https://opensource.org/licenses/MIT
+
+servers:
+  - url: http://localhost:8080/v1
+    description: Development server
+  - url: https://api.climatedesk.org/v1
+    description: Production server
+
+security:
+  - BearerAuth: []
+  - {} # Allow unauthenticated access
+
+paths:
+  /areas:
+    get:
+      summary: List monitored areas
+      description: Returns all geographic areas monitored by the system
+      tags:
+        - Areas
+      security: [] # Public endpoint
+      parameters:
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+            default: 50
+        - name: offset
+          in: query
+          schema:
+            type: integer
+            minimum: 0
+            default: 0
+      responses:
+        "200":
+          description: List of areas
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  areas:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/Area"
+                  total:
+                    type: integer
+                  limit:
+                    type: integer
+                  offset:
+                    type: integer
+
+  /alerts:
+    get:
+      summary: Query alerts
+      description: Returns alerts based on filters
+      tags:
+        - Alerts
+      security: [] # Public endpoint
+      parameters:
+        - name: areaId
+          in: query
+          description: Filter by area ID
+          schema:
+            type: string
+            example: "LK-CMB-001"
+        - name: since
+          in: query
+          description: Only alerts issued after this timestamp
+          schema:
+            type: string
+            format: date-time
+        - name: level
+          in: query
+          description: Minimum alert level
+          schema:
+            type: string
+            enum: [Advisory, Watch, Warning]
+        - name: type
+          in: query
+          description: Filter by hazard type
+          schema:
+            type: string
+            enum: [RAIN, FLOOD, HEAT, AQI]
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+            default: 20
+        - name: offset
+          in: query
+          schema:
+            type: integer
+            minimum: 0
+            default: 0
+      responses:
+        "200":
+          description: List of alerts
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  alerts:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/Alert"
+                  total:
+                    type: integer
+                  limit:
+                    type: integer
+                  offset:
+                    type: integer
+        "400":
+          description: Invalid query parameters
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+
+    post:
+      summary: Create manual alert
+      description: Create or override an alert (requires official/ngo role)
+      tags:
+        - Alerts
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateAlertRequest"
+      responses:
+        "201":
+          description: Alert created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Alert"
+        "400":
+          description: Invalid request
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "401":
+          description: Authentication required
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "403":
+          description: Insufficient permissions
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+
+  /alerts/{id}:
+    get:
+      summary: Get specific alert
+      description: Returns detailed information about a specific alert
+      tags:
+        - Alerts
+      security: [] # Public endpoint
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: Alert UUID
+          schema:
+            type: string
+            format: uuid
+      responses:
+        "200":
+          description: Alert details
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Alert"
+        "404":
+          description: Alert not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+
+  /alerts/stream:
+    get:
+      summary: WebSocket alert stream
+      description: |
+        WebSocket endpoint for real-time alert updates.
+
+        Upgrade to WebSocket using:
+        ```
+        GET /v1/alerts/stream?areaId=LK-CMB-001
+        Connection: Upgrade
+        Upgrade: websocket
+        ```
+
+        Messages are JSON objects with alert data.
+      tags:
+        - Alerts
+      parameters:
+        - name: areaId
+          in: query
+          description: Filter alerts by area
+          schema:
+            type: string
+      responses:
+        "101":
+          description: WebSocket connection established
+        "400":
+          description: Invalid WebSocket upgrade
+
+  /dryrun/{scenario}:
+    post:
+      summary: Trigger dry-run scenario
+      description: |
+        Trigger a predefined test scenario for demonstration or testing.
+
+        Available scenarios:
+        - `cloudburst` - Heavy rainfall event
+        - `riverswell` - Flood from river overflow  
+        - `smog` - Air quality deterioration
+      tags:
+        - Testing
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: scenario
+          in: path
+          required: true
+          description: Scenario name
+          schema:
+            type: string
+            enum: [cloudburst, riverswell, smog]
+      responses:
+        "202":
+          description: Scenario triggered
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                    example: "Cloudburst scenario triggered"
+                  eventsQueued:
+                    type: integer
+                    example: 15
+        "401":
+          description: Authentication required
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "403":
+          description: Insufficient permissions (requires official role)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "404":
+          description: Unknown scenario
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+
+  /healthz:
+    get:
+      summary: Health check
+      description: System health and readiness check
+      tags:
+        - System
+      security: [] # Public endpoint
+      responses:
+        "200":
+          description: System is healthy
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  ok:
+                    type: boolean
+                    example: true
+                  db:
+                    type: boolean
+                    example: true
+                  lastIngest:
+                    type: string
+                    format: date-time
+                  version:
+                    type: string
+                    example: "0.1.0"
+                  uptime:
+                    type: integer
+                    description: Uptime in seconds
+        "503":
+          description: System is unhealthy
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  ok:
+                    type: boolean
+                    example: false
+                  errors:
+                    type: array
+                    items:
+                      type: string
+
+components:
+  securitySchemes:
+    BearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+      description: OIDC JWT token
+
+  schemas:
+    Area:
+      type: object
+      properties:
+        id:
+          type: string
+          example: "LK-CMB-001"
+          description: Area identifier
+        name:
+          type: string
+          example: "Colombo Central"
+        centerLat:
+          type: number
+          format: double
+          example: 6.9271
+        centerLon:
+          type: number
+          format: double
+          example: 79.8612
+        population:
+          type: integer
+          example: 75000
+      required:
+        - id
+        - name
+        - centerLat
+        - centerLon
+
+    Alert:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          example: "123e4567-e89b-12d3-a456-426614174000"
+        areaId:
+          type: string
+          example: "LK-CMB-001"
+        type:
+          type: string
+          enum: [RAIN, FLOOD, HEAT, AQI]
+          example: "FLOOD"
+        level:
+          type: string
+          enum: [Advisory, Watch, Warning]
+          example: "Warning"
+        score:
+          type: integer
+          minimum: 0
+          maximum: 100
+          example: 85
+          description: Computed severity score
+        headlines:
+          type: object
+          properties:
+            en:
+              type: string
+              example: "Flash Flood Warning"
+            si:
+              type: string
+            ta:
+              type: string
+          required:
+            - en
+        advice:
+          type: object
+          properties:
+            en:
+              type: string
+              example: "Avoid low-lying areas. Move to higher ground immediately."
+            si:
+              type: string
+            ta:
+              type: string
+          required:
+            - en
+        issuedAt:
+          type: string
+          format: date-time
+          example: "2025-08-30T10:30:00Z"
+        expiresAt:
+          type: string
+          format: date-time
+          example: "2025-08-30T16:30:00Z"
+        signature:
+          type: string
+          example: "FLOOD:uvw9g6:202508301030"
+          description: Deduplication signature
+        sources:
+          type: array
+          items:
+            type: object
+            properties:
+              name:
+                type: string
+                example: "DMC-FLOOD-SENSOR-01"
+              confidence:
+                type: number
+                minimum: 0
+                maximum: 1
+          example:
+            - name: "DMC-FLOOD-SENSOR-01"
+              confidence: 0.95
+        factorBreakdown:
+          type: object
+          description: Scoring factors used to calculate severity
+          properties:
+            baseType:
+              type: number
+              example: 30
+            probability:
+              type: number
+              example: 18
+            intensity:
+              type: number
+              example: 22
+            population:
+              type: number
+              example: 12
+            trend:
+              type: number
+              example: 8
+            decay:
+              type: number
+              example: -5
+      required:
+        - id
+        - areaId
+        - type
+        - level
+        - score
+        - headlines
+        - advice
+        - issuedAt
+        - signature
+        - sources
+        - factorBreakdown
+
+    CreateAlertRequest:
+      type: object
+      properties:
+        areaId:
+          type: string
+          example: "LK-CMB-001"
+        type:
+          type: string
+          enum: [RAIN, FLOOD, HEAT, AQI]
+        headlines:
+          type: object
+          properties:
+            en:
+              type: string
+            si:
+              type: string
+            ta:
+              type: string
+          required:
+            - en
+        advice:
+          type: object
+          properties:
+            en:
+              type: string
+            si:
+              type: string
+            ta:
+              type: string
+          required:
+            - en
+        expiresAt:
+          type: string
+          format: date-time
+        overrideScore:
+          type: integer
+          minimum: 0
+          maximum: 100
+          description: Manual score override (optional)
+      required:
+        - areaId
+        - type
+        - headlines
+        - advice
+
+    Error:
+      type: object
+      properties:
+        error:
+          type: string
+          example: "Invalid request"
+        message:
+          type: string
+          example: "Missing required field: areaId"
+        code:
+          type: string
+          example: "VALIDATION_ERROR"
+        timestamp:
+          type: string
+          format: date-time
+      required:
+        - error
+        - message
+
+tags:
+  - name: Areas
+    description: Geographic area management
+  - name: Alerts
+    description: Climate alert operations
+  - name: Testing
+    description: Dry-run and testing endpoints
+  - name: System
+    description: System health and monitoring

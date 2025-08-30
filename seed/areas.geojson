@@ -1,0 +1,238 @@
+{
+  "type": "FeatureCollection",
+  "name": "colombo_demo_areas",
+  "description": "Demo geographic areas for ClimateDesk - Colombo city wards/divisions",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "LK-CMB-001",
+        "name": "Colombo Central",
+        "name_si": "කොළඹ මධ්‍යම",
+        "name_ta": "கொழும்பு மத்திய",
+        "population": 75000,
+        "area_km2": 8.5,
+        "ward_number": 1,
+        "administrative_level": "municipal_ward",
+        "vulnerability_flood": "high",
+        "vulnerability_heat": "medium",
+        "vulnerability_aqi": "high"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [79.8550, 6.9350],
+          [79.8650, 6.9350],
+          [79.8650, 6.9200],
+          [79.8550, 6.9200],
+          [79.8550, 6.9350]
+        ]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "LK-CMB-002",
+        "name": "Kollupitiya",
+        "name_si": "කොල්ලුපිටිය",
+        "name_ta": "கொல்லுபிட்டியா",
+        "population": 45000,
+        "area_km2": 6.2,
+        "ward_number": 2,
+        "administrative_level": "municipal_ward",
+        "vulnerability_flood": "medium",
+        "vulnerability_heat": "high",
+        "vulnerability_aqi": "high"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [79.8480, 6.9200],
+          [79.8580, 6.9200],
+          [79.8580, 6.9050],
+          [79.8480, 6.9050],
+          [79.8480, 6.9200]
+        ]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "LK-CMB-003",
+        "name": "Bambalapitiya",
+        "name_si": "බම්බලපිටිය",
+        "name_ta": "பம்பலாபிட்டியா",
+        "population": 38000,
+        "area_km2": 4.8,
+        "ward_number": 3,
+        "administrative_level": "municipal_ward",
+        "vulnerability_flood": "high",
+        "vulnerability_heat": "medium",
+        "vulnerability_aqi": "medium"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [79.8450, 6.9050],
+          [79.8550, 6.9050],
+          [79.8550, 6.8900],
+          [79.8450, 6.8900],
+          [79.8450, 6.9050]
+        ]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "LK-CMB-004",
+        "name": "Wellawatta",
+        "name_si": "වැල්ලවත්ත",
+        "name_ta": "வெல்லவத்தா",
+        "population": 52000,
+        "area_km2": 7.1,
+        "ward_number": 4,
+        "administrative_level": "municipal_ward",
+        "vulnerability_flood": "medium",
+        "vulnerability_heat": "high",
+        "vulnerability_aqi": "medium"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [79.8420, 6.8900],
+          [79.8520, 6.8900],
+          [79.8520, 6.8750],
+          [79.8420, 6.8750],
+          [79.8420, 6.8900]
+        ]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "LK-CMB-005",
+        "name": "Dehiwala",
+        "name_si": "දෙහිවල",
+        "name_ta": "தெஹிவளா",
+        "population": 68000,
+        "area_km2": 9.3,
+        "ward_number": 5,
+        "administrative_level": "municipal_ward",
+        "vulnerability_flood": "low",
+        "vulnerability_heat": "high",
+        "vulnerability_aqi": "low"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [79.8380, 6.8750],
+          [79.8480, 6.8750],
+          [79.8480, 6.8600],
+          [79.8380, 6.8600],
+          [79.8380, 6.8750]
+        ]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "LK-CMB-006",
+        "name": "Pettah",
+        "name_si": "පිට කොටුව",
+        "name_ta": "பேட்டா",
+        "population": 42000,
+        "area_km2": 3.2,
+        "ward_number": 6,
+        "administrative_level": "municipal_ward",
+        "vulnerability_flood": "very_high",
+        "vulnerability_heat": "medium",
+        "vulnerability_aqi": "very_high"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [79.8480, 6.9450],
+          [79.8580, 6.9450],
+          [79.8580, 6.9350],
+          [79.8480, 6.9350],
+          [79.8480, 6.9450]
+        ]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "LK-CMB-007",
+        "name": "Maradana",
+        "name_si": "මරදාන",
+        "name_ta": "மரதானா",
+        "population": 35000,
+        "area_km2": 4.5,
+        "ward_number": 7,
+        "administrative_level": "municipal_ward",
+        "vulnerability_flood": "high",
+        "vulnerability_heat": "medium", 
+        "vulnerability_aqi": "high"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [79.8650, 6.9350],
+          [79.8750, 6.9350],
+          [79.8750, 6.9200],
+          [79.8650, 6.9200],
+          [79.8650, 6.9350]
+        ]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "LK-CMB-008",
+        "name": "Kelaniya",
+        "name_si": "කැලණිය",
+        "name_ta": "கெலானியா",
+        "population": 89000,
+        "area_km2": 15.2,
+        "ward_number": 8,
+        "administrative_level": "suburban_council",
+        "vulnerability_flood": "very_high",
+        "vulnerability_heat": "low",
+        "vulnerability_aqi": "medium"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [79.9100, 6.9700],
+          [79.9300, 6.9700],
+          [79.9300, 6.9400],
+          [79.9100, 6.9400],
+          [79.9100, 6.9700]
+        ]]
+      }
+    }
+  ],
+  "metadata": {
+    "coordinate_system": "WGS84",
+    "units": "decimal_degrees",
+    "created_date": "2025-08-30",
+    "source": "ClimateDesk Demo Data",
+    "accuracy": "approximate_municipal_boundaries",
+    "notes": [
+      "Simplified polygons for demonstration purposes",
+      "Real implementation should use official administrative boundaries",
+      "Population figures are estimates for testing",
+      "Vulnerability ratings are for demo scenarios only"
+    ],
+    "vulnerability_scale": {
+      "low": "1",
+      "medium": "2", 
+      "high": "3",
+      "very_high": "4"
+    },
+    "center_points": {
+      "colombo_central": [79.8600, 6.9275],
+      "bbox": [79.8380, 6.8600, 79.9300, 6.9700]
+    }
+  }
+}

@@ -1,0 +1,170 @@
+[
+  {
+    "timestamp": "2025-08-30T10:30:00Z",
+    "events": [
+      {
+        "source": "DMC_WEATHER_STATION_01",
+        "type": "rainfall",
+        "location": {
+          "lat": 6.9271,
+          "lon": 79.8612,
+          "description": "Colombo Central"
+        },
+        "intensity": 85.5,
+        "units": "mm/hr",
+        "confidence": 0.95,
+        "text": "Intense rainfall detected - 85.5mm/hr sustained for 15 minutes",
+        "metadata": {
+          "station_id": "CMB_RAIN_01",
+          "sensor_type": "tipping_bucket",
+          "calibration_date": "2025-08-15"
+        }
+      },
+      {
+        "source": "SATELLITE_NOAA_18",
+        "type": "precipitation",
+        "location": {
+          "lat": 6.9315,
+          "lon": 79.8465,
+          "description": "Pettah Junction"
+        },
+        "intensity": 92.3,
+        "units": "mm/hr",
+        "confidence": 0.87,
+        "text": "Heavy precipitation cell detected via satellite imagery",
+        "metadata": {
+          "satellite": "NOAA-18",
+          "pass_time": "2025-08-30T10:25:00Z",
+          "cloud_top_temp": -65
+        }
+      },
+      {
+        "source": "CROWD_REPORT_APP",
+        "type": "flooding",
+        "location": {
+          "lat": 6.9240,
+          "lon": 79.8590,
+          "description": "Galle Road near Bambalapitiya"
+        },
+        "severity": "moderate",
+        "confidence": 0.65,
+        "text": "Road flooding reported by 3 users - knee deep water on Galle Road",
+        "metadata": {
+          "report_count": 3,
+          "first_report": "2025-08-30T10:25:00Z",
+          "photo_count": 2,
+          "verified": false
+        }
+      },
+      {
+        "source": "DMC_FLOOD_SENSOR_02",
+        "type": "water_level",
+        "location": {
+          "lat": 6.9180,
+          "lon": 79.8520,
+          "description": "Beira Lake Outflow"
+        },
+        "level": 2.45,
+        "units": "meters",
+        "threshold": 2.0,
+        "confidence": 0.98,
+        "text": "Water level 45cm above flood threshold at Beira Lake",
+        "metadata": {
+          "sensor_id": "FL_BEIRA_02",
+          "normal_level": 1.2,
+          "flood_level": 2.0,
+          "danger_level": 3.0
+        }
+      },
+      {
+        "source": "WEATHER_API_OPENWEATHER",
+        "type": "storm_warning",
+        "location": {
+          "lat": 6.9000,
+          "lon": 79.8500,
+          "description": "Colombo District"
+        },
+        "intensity": "severe",
+        "probability": 0.89,
+        "confidence": 0.82,
+        "text": "Severe thunderstorm warning - heavy rain, strong winds expected",
+        "forecast_start": "2025-08-30T11:00:00Z",
+        "forecast_end": "2025-08-30T15:00:00Z",
+        "metadata": {
+          "api_source": "openweathermap",
+          "model": "GFS",
+          "wind_speed_kmh": 65,
+          "precipitation_mm": 120
+        }
+      }
+    ],
+    "scenario_metadata": {
+      "name": "Colombo Cloudburst Event",
+      "description": "Sudden intense rainfall causing urban flooding in central Colombo",
+      "duration_hours": 4,
+      "peak_intensity": "2025-08-30T12:00:00Z",
+      "affected_areas": ["LK-CMB-001", "LK-CMB-002", "LK-CMB-003"],
+      "expected_alerts": 3,
+      "test_deduplication": true,
+      "test_escalation": true
+    }
+  },
+  {
+    "timestamp": "2025-08-30T10:45:00Z",
+    "events": [
+      {
+        "source": "DMC_WEATHER_STATION_02",
+        "type": "rainfall",
+        "location": {
+          "lat": 6.9285,
+          "lon": 79.8580,
+          "description": "Kollupitiya"
+        },
+        "intensity": 95.2,
+        "units": "mm/hr",
+        "confidence": 0.96,
+        "text": "Peak rainfall intensity reached - 95.2mm/hr"
+      },
+      {
+        "source": "TRAFFIC_POLICE_REPORT",
+        "type": "road_closure",
+        "location": {
+          "lat": 6.9250,
+          "lon": 79.8570,
+          "description": "Galle Road - Kollupitiya Junction"
+        },
+        "severity": "high",
+        "confidence": 0.95,
+        "text": "Road closed due to flooding - water 0.8m deep",
+        "metadata": {
+          "closure_time": "2025-08-30T10:40:00Z",
+          "alternate_routes": ["Duplication Road", "Baseline Road"],
+          "estimated_duration": "2-3 hours"
+        }
+      }
+    ]
+  },
+  {
+    "timestamp": "2025-08-30T11:15:00Z",
+    "events": [
+      {
+        "source": "CROWD_REPORT_APP",
+        "type": "flooding",
+        "location": {
+          "lat": 6.9271,
+          "lon": 79.8612,
+          "description": "Colombo Central - Similar to earlier report"
+        },
+        "severity": "high",
+        "confidence": 0.75,
+        "text": "Severe flooding near town hall - cars stalled, people evacuating",
+        "metadata": {
+          "report_count": 8,
+          "photo_count": 5,
+          "verified": true,
+          "duplicate_check": "should_merge_with_initial_reports"
+        }
+      }
+    ]
+  }
+]

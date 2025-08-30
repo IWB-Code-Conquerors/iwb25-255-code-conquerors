@@ -1,0 +1,265 @@
+{
+  "scenario_name": "Colombo Smog Episode",
+  "description": "Air quality deterioration due to combined industrial emissions, vehicle exhaust, and weather conditions",
+  "start_time": "2025-08-30T06:00:00Z",
+  "peak_time": "2025-08-30T14:00:00Z",
+  "duration_hours": 18,
+  "events": [
+    {
+      "timestamp": "2025-08-30T06:00:00Z",
+      "source": "CEA_AQI_STATION_COLOMBO_01",
+      "station_id": "COL_AQI_01",
+      "location": {
+        "lat": 6.9271,
+        "lon": 79.8612,
+        "description": "Colombo Central - Town Hall"
+      },
+      "measurements": {
+        "pm25": 45.2,
+        "pm10": 78.5,
+        "no2": 42.1,
+        "so2": 28.3,
+        "co": 1.8,
+        "o3": 65.4
+      },
+      "units": "µg/m³",
+      "aqi_us": 125,
+      "aqi_category": "Unhealthy for Sensitive Groups",
+      "confidence": 0.96,
+      "text": "Air quality declining - PM2.5 and NO2 levels rising",
+      "metadata": {
+        "wind_speed_ms": 2.1,
+        "wind_direction": 245,
+        "temperature_c": 28.5,
+        "humidity_percent": 78,
+        "visibility_km": 8.2
+      }
+    },
+    {
+      "timestamp": "2025-08-30T07:30:00Z",
+      "source": "CEA_AQI_STATION_COLOMBO_02",
+      "station_id": "COL_AQI_02",
+      "location": {
+        "lat": 6.9180,
+        "lon": 79.8520,
+        "description": "Colombo Port Area"
+      },
+      "measurements": {
+        "pm25": 62.8,
+        "pm10": 95.3,
+        "no2": 68.7,
+        "so2": 45.9,
+        "co": 2.4,
+        "o3": 78.2
+      },
+      "units": "µg/m³",
+      "aqi_us": 155,
+      "aqi_category": "Unhealthy",
+      "confidence": 0.94,
+      "text": "Poor air quality detected near port - industrial and shipping emissions",
+      "metadata": {
+        "wind_speed_ms": 1.8,
+        "wind_direction": 220,
+        "ship_traffic": "high",
+        "industrial_activity": "normal"
+      }
+    },
+    {
+      "timestamp": "2025-08-30T09:00:00Z",
+      "source": "SATELLITE_MODIS_TERRA",
+      "location": {
+        "lat": 6.9200,
+        "lon": 79.8600,
+        "description": "Colombo Metropolitan Area"
+      },
+      "measurements": {
+        "aerosol_optical_depth": 0.65,
+        "pm25_estimate": 68.5
+      },
+      "aqi_us": 165,
+      "aqi_category": "Unhealthy",
+      "confidence": 0.78,
+      "text": "Satellite data confirms elevated particulate levels across city",
+      "metadata": {
+        "satellite": "Terra MODIS",
+        "overpass_time": "2025-08-30T08:45:00Z",
+        "cloud_coverage": 15,
+        "data_quality": "good"
+      }
+    },
+    {
+      "timestamp": "2025-08-30T10:30:00Z",
+      "source": "MOBILE_AQI_SENSOR_NETWORK",
+      "location": {
+        "lat": 6.9320,
+        "lon": 79.8480,
+        "description": "Pettah Commercial District"
+      },
+      "measurements": {
+        "pm25": 78.9,
+        "pm10": 112.4,
+        "no2": 85.2
+      },
+      "units": "µg/m³",
+      "aqi_us": 180,
+      "aqi_category": "Unhealthy",
+      "confidence": 0.82,
+      "text": "High pollution levels in commercial area - heavy traffic and congestion",
+      "metadata": {
+        "sensor_type": "mobile_van",
+        "measurement_duration": "15_minutes",
+        "traffic_density": "very_high",
+        "vehicle_types": ["buses", "trucks", "cars", "three_wheelers"]
+      }
+    },
+    {
+      "timestamp": "2025-08-30T12:00:00Z",
+      "source": "CEA_OFFICIAL_BULLETIN",
+      "location": {
+        "lat": 6.9000,
+        "lon": 79.8500,
+        "description": "Colombo District"
+      },
+      "aqi_us": 175,
+      "aqi_category": "Unhealthy",
+      "confidence": 0.99,
+      "text": "AIR QUALITY ALERT: Unhealthy air quality detected across Colombo - vulnerable groups should avoid outdoor activities",
+      "metadata": {
+        "bulletin_id": "CEA-AQ-2025-0830-002",
+        "issuing_authority": "Central Environmental Authority",
+        "alert_level": "ORANGE",
+        "affected_population": 650000,
+        "recommendations": [
+          "Stay indoors",
+          "Close windows",
+          "Use air purifiers",
+          "Wear N95 masks outdoors",
+          "Avoid outdoor exercise"
+        ]
+      }
+    },
+    {
+      "timestamp": "2025-08-30T14:00:00Z",
+      "source": "CEA_AQI_STATION_COLOMBO_01",
+      "station_id": "COL_AQI_01",
+      "location": {
+        "lat": 6.9271,
+        "lon": 79.8612,
+        "description": "Colombo Central - Town Hall"
+      },
+      "measurements": {
+        "pm25": 89.7,
+        "pm10": 125.8,
+        "no2": 95.3,
+        "so2": 52.1,
+        "co": 3.2,
+        "o3": 95.8
+      },
+      "units": "µg/m³",
+      "aqi_us": 195,
+      "aqi_category": "Unhealthy",
+      "confidence": 0.97,
+      "text": "Peak air pollution levels reached - visibility significantly reduced",
+      "metadata": {
+        "wind_speed_ms": 1.2,
+        "wind_direction": 270,
+        "temperature_c": 32.1,
+        "humidity_percent": 85,
+        "visibility_km": 3.5,
+        "atmospheric_stability": "stable"
+      }
+    },
+    {
+      "timestamp": "2025-08-30T15:30:00Z",
+      "source": "HEALTH_MINISTRY_ADVISORY",
+      "location": {
+        "lat": 6.9000,
+        "lon": 79.8500,
+        "description": "Western Province"
+      },
+      "aqi_us": 190,
+      "aqi_category": "Unhealthy",
+      "confidence": 0.99,
+      "text": "PUBLIC HEALTH ADVISORY: Increased hospital admissions for respiratory issues - vulnerable populations should remain indoors",
+      "metadata": {
+        "advisory_id": "MOH-AQ-2025-0830-001",
+        "hospital_admissions_increase": "35%",
+        "affected_demographics": ["children", "elderly", "asthma_patients", "pregnant_women"],
+        "duration_estimate": "24-48 hours",
+        "recommended_actions": [
+          "Keep windows closed",
+          "Use air conditioning on recirculate",
+          "Postpone outdoor events",
+          "Seek medical attention for breathing difficulties"
+        ]
+      }
+    },
+    {
+      "timestamp": "2025-08-30T18:00:00Z",
+      "source": "WEATHER_FORECAST_DMC",
+      "location": {
+        "lat": 6.9200,
+        "lon": 79.8600,
+        "description": "Colombo Region"
+      },
+      "aqi_forecast": {
+        "current": 185,
+        "evening": 175,
+        "tomorrow_morning": 150,
+        "tomorrow_afternoon": 130
+      },
+      "confidence": 0.85,
+      "text": "Slight improvement expected overnight as wind patterns change - significant improvement by tomorrow afternoon",
+      "metadata": {
+        "forecast_model": "WRF-Chem",
+        "wind_forecast": "increasing_to_4ms_by_morning",
+        "precipitation_probability": 20,
+        "dispersion_conditions": "improving_gradually"
+      }
+    },
+    {
+      "timestamp": "2025-08-30T20:00:00Z",
+      "source": "CROWD_REPORT_HEALTH",
+      "location": {
+        "lat": 6.9250,
+        "lon": 79.8570,
+        "description": "Various Locations Colombo"
+      },
+      "aqi_user_reports": 45,
+      "symptoms_reported": ["breathing_difficulty", "eye_irritation", "coughing", "headache"],
+      "confidence": 0.68,
+      "text": "Citizens reporting breathing difficulties and eye irritation - 45 health-related reports received",
+      "metadata": {
+        "report_sources": ["mobile_app", "social_media", "emergency_hotline"],
+        "verified_reports": 28,
+        "geographic_distribution": "city_wide",
+        "age_groups_affected": "all_ages_but_primarily_vulnerable"
+      }
+    }
+  ],
+  "scenario_metadata": {
+    "primary_pollutants": ["PM2.5", "PM10", "NO2"],
+    "contributing_factors": [
+      "Industrial emissions",
+      "Vehicle exhaust",
+      "Low wind speeds",
+      "Temperature inversion",
+      "High humidity"
+    ],
+    "peak_aqi": 195,
+    "affected_population": 650000,
+    "expected_duration": "24-48 hours",
+    "mitigation_measures": [
+      "Traffic restrictions",
+      "Industrial emission controls",
+      "Public advisories",
+      "Health facility alerts"
+    ],
+    "test_objectives": [
+      "Multi-source data integration",
+      "Progressive severity escalation",
+      "Health advisory coordination",
+      "Public notification effectiveness"
+    ]
+  }
+}

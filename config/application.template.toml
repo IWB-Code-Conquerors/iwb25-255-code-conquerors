@@ -1,0 +1,128 @@
+# ClimateDesk Application Configuration Template
+# Copy this file to application.toml and customize for your environment
+
+[server]
+# HTTP server configuration
+host = "0.0.0.0"
+port = 8080
+
+# WebSocket server configuration  
+wsHost = "0.0.0.0"
+wsPort = 8081
+
+[database]
+# PostgreSQL connection settings
+host = "localhost"
+port = 5432
+name = "climatedesk"
+username = "climatedesk"
+password = "climatedesk"
+
+# Connection pool settings
+maxPoolSize = 10
+connectionTimeout = 30000  # milliseconds
+
+[security]
+# OIDC authentication settings
+oidcIssuerUrl = "https://tenant.asgardeo.io/t/org/"
+oidcJwksUrl = "https://tenant.asgardeo.io/t/org/oauth2/jwks"
+oidcAudience = "climatedesk"
+oidcClientId = "your_client_id"
+oidcClientSecret = "your_client_secret"
+
+# Development settings
+devBypassAuth = true  # Set to false in production
+
+[features]
+# Feature toggles
+smsEnabled = false
+telegramEnabled = true
+ivrStubEnabled = true
+dryrunEnabled = true
+rateLimitEnabled = true
+
+[providers]
+# SMS provider settings (Twilio)
+twilioAccountSid = "your_account_sid"
+twilioAuthToken = "your_auth_token"  
+twilioFromNumber = "+1234567890"
+
+# Telegram bot settings
+telegramBotToken = "123456:ABC-DEF..."
+
+[scoring]
+# Severity scoring weights (must sum to ≤ 1.0)
+weightType = 0.30
+weightProbability = 0.20
+weightIntensity = 0.25
+weightPopulation = 0.15
+weightTrend = 0.10
+weightDecay = 0.05
+
+# Alert level thresholds
+advisoryMin = 0
+watchMin = 40
+warningMin = 70
+
+[scheduling]
+# Background job intervals (minutes)
+ingestInterval = 5
+housekeepingInterval = 60
+weatherFetchInterval = 15
+aqiFetchInterval = 30
+
+[messaging]
+# Message format limits
+smsMaxLength = 320
+telegramMaxLength = 4096
+
+# Quiet hours (24h format, local timezone)
+quietHoursStart = 22
+quietHoursEnd = 6
+
+# Retry settings
+maxRetries = 3
+retryDelaySeconds = 30
+
+[localization]
+# Default language and timezone
+defaultLanguage = "en"
+defaultTimezone = "Asia/Colombo"
+
+# Supported languages
+supportedLanguages = ["en", "si", "ta"]
+
+[logging]
+# Logging configuration
+level = "INFO"  # DEBUG, INFO, WARN, ERROR
+format = "json"  # json, text
+includeLocation = false
+
+[rateLimit]
+# Rate limiting settings
+requestsPerMinute = 100
+burstAllowance = 20
+
+[geospatial]
+# Geohash precision for deduplication
+geohashPrecision = 6
+
+# Area lookup settings
+maxDistanceKm = 50  # Max distance to associate events with areas
+
+[deduplication]
+# Deduplication settings
+timeBucketMinutes = 30
+textSimilarityThreshold = 0.8
+
+# Source priority (higher = more trusted)
+sourcePriority = {
+    "official" = 10,
+    "sensor" = 5,
+    "crowd" = 1
+}
+
+[cache]
+# Cache settings
+alertCacheTtlSeconds = 300
+areaCacheTtlSeconds = 3600
