@@ -1,0 +1,110 @@
+{
+  "alerts": {
+    "types": {
+      "RAIN": "Heavy Rain",
+      "FLOOD": "Flood",
+      "HEAT": "Heat Wave", 
+      "AQI": "Air Quality"
+    },
+    "levels": {
+      "Advisory": "Advisory",
+      "Watch": "Watch", 
+      "Warning": "Warning"
+    }
+  },
+  "templates": {
+    "sms": {
+      "RAIN": {
+        "Advisory": "[ADVISORY] Heavy rain expected in {area}. Stay indoors if possible. {url}",
+        "Watch": "[WATCH] Heavy rain forecast for {area}. Avoid unnecessary travel. {url}",
+        "Warning": "[WARNING] Severe rain in {area}. Stay indoors. Flooding likely. {url}"
+      },
+      "FLOOD": {
+        "Advisory": "[ADVISORY] Possible flooding in {area}. Monitor conditions. {url}",
+        "Watch": "[WATCH] Flood risk in {area}. Avoid low areas. Prepare to evacuate. {url}",
+        "Warning": "[WARNING] Flooding in {area}. Move to higher ground immediately! {url}"
+      },
+      "HEAT": {
+        "Advisory": "[ADVISORY] High temperatures in {area}. Stay hydrated. {url}",
+        "Watch": "[WATCH] Extreme heat in {area}. Limit outdoor activities. {url}", 
+        "Warning": "[WARNING] Dangerous heat in {area}. Stay indoors. Seek AC. {url}"
+      },
+      "AQI": {
+        "Advisory": "[ADVISORY] Poor air quality in {area}. Limit outdoor time. {url}",
+        "Watch": "[WATCH] Unhealthy air in {area}. Wear masks outdoors. {url}",
+        "Warning": "[WARNING] Hazardous air in {area}. Stay indoors. Close windows. {url}"
+      }
+    },
+    "telegram": {
+      "RAIN": {
+        "Advisory": "🌧️ **Heavy Rain Advisory**\n\n{headline}\n\n{advice}\n\nArea: {area}\nValid until: {expires}",
+        "Watch": "🌧️ **Heavy Rain Watch**\n\n{headline}\n\n{advice}\n\nArea: {area}\nValid until: {expires}",
+        "Warning": "🌧️ **SEVERE RAIN WARNING**\n\n{headline}\n\n{advice}\n\nArea: {area}\nValid until: {expires}"
+      },
+      "FLOOD": {
+        "Advisory": "🌊 **Flood Advisory**\n\n{headline}\n\n{advice}\n\nArea: {area}\nValid until: {expires}",
+        "Watch": "🌊 **Flood Watch**\n\n{headline}\n\n{advice}\n\nArea: {area}\nValid until: {expires}",
+        "Warning": "🚨 **FLOOD WARNING**\n\n{headline}\n\n{advice}\n\nArea: {area}\nValid until: {expires}"
+      },
+      "HEAT": {
+        "Advisory": "🌡️ **Heat Advisory**\n\n{headline}\n\n{advice}\n\nArea: {area}\nValid until: {expires}",
+        "Watch": "🌡️ **Heat Watch**\n\n{headline}\n\n{advice}\n\nArea: {area}\nValid until: {expires}",
+        "Warning": "🔥 **EXTREME HEAT WARNING**\n\n{headline}\n\n{advice}\n\nArea: {area}\nValid until: {expires}"
+      },
+      "AQI": {
+        "Advisory": "💨 **Air Quality Advisory**\n\n{headline}\n\n{advice}\n\nArea: {area}\nValid until: {expires}",
+        "Watch": "💨 **Air Quality Watch**\n\n{headline}\n\n{advice}\n\nArea: {area}\nValid until: {expires}",
+        "Warning": "⚠️ **AIR QUALITY WARNING**\n\n{headline}\n\n{advice}\n\nArea: {area}\nValid until: {expires}"
+      }
+    },
+    "ivr": {
+      "RAIN": {
+        "Advisory": "Heavy rain advisory for {area}. Stay indoors if possible.",
+        "Watch": "Heavy rain watch for {area}. Avoid unnecessary travel.",
+        "Warning": "Severe rain warning for {area}. Stay indoors. Flooding likely."
+      },
+      "FLOOD": {
+        "Advisory": "Flood advisory for {area}. Monitor conditions.",
+        "Watch": "Flood watch for {area}. Avoid low areas and prepare to evacuate.",
+        "Warning": "Flood warning for {area}. Move to higher ground immediately."
+      },
+      "HEAT": {
+        "Advisory": "Heat advisory for {area}. Stay hydrated.",
+        "Watch": "Extreme heat watch for {area}. Limit outdoor activities.",
+        "Warning": "Dangerous heat warning for {area}. Stay indoors and seek air conditioning."
+      },
+      "AQI": {
+        "Advisory": "Air quality advisory for {area}. Limit outdoor time.",
+        "Watch": "Unhealthy air quality watch for {area}. Wear masks outdoors.",
+        "Warning": "Hazardous air quality warning for {area}. Stay indoors and close windows."
+      }
+    }
+  },
+  "advice": {
+    "RAIN": {
+      "short": "Stay indoors, avoid travel",
+      "detailed": "Heavy rainfall is expected. Stay indoors if possible. If you must travel, drive slowly and avoid flooded roads. Keep emergency supplies ready."
+    },
+    "FLOOD": {
+      "short": "Move to higher ground", 
+      "detailed": "Flooding is occurring or imminent. Move to higher ground immediately. Do not walk or drive through flood waters. Avoid low-lying areas."
+    },
+    "HEAT": {
+      "short": "Stay cool, drink water",
+      "detailed": "Extreme heat conditions. Stay in air-conditioned areas. Drink plenty of water. Avoid outdoor activities during peak hours. Check on elderly neighbors."
+    },
+    "AQI": {
+      "short": "Stay indoors, wear masks",
+      "detailed": "Air quality is unhealthy. Stay indoors with windows closed. If you must go outside, wear an N95 mask. Avoid outdoor exercise."
+    }
+  },
+  "common": {
+    "more_info": "More info",
+    "expires_at": "Expires at",
+    "issued_at": "Issued at", 
+    "area": "Area",
+    "score": "Severity Score",
+    "sources": "Sources",
+    "factors": "Scoring Factors"
+  }
+}

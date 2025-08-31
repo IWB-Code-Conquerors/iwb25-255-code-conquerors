@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ClimateDesk - Real-time Hazard Alerts</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            color: white;
+        }
+        
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+        
+        .dashboard {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .card h3 {
+            color: #4a5568;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+        
+        .stat-item {
+            text-align: center;
+            padding: 15px;
+            background: #f7fafc;
+            border-radius: 8px;
+        }
+        
+        .stat-number {
+            font-size: 2em;
+            font-weight: bold;
+            color: #2d3748;
+        }
+        
+        .stat-label {
+            color: #718096;
+            font-size: 0.9em;
+            margin-top: 5px;
+        }
+        
+        .alert-item {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            margin-bottom: 10px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            border-left: 4px solid;
+        }
+        
+        .alert-warning {
+            border-left-color: #e53e3e;
+        }
+        
+        .alert-watch {
+            border-left-color: #dd6b20;
+        }
+        
+        .alert-advisory {
+            border-left-color: #d69e2e;
+        }
+        
+        .alert-icon {
+            font-size: 1.5em;
+            margin-right: 15px;
+        }
+        
+        .alert-content {
+            flex: 1;
+        }
+        
+        .alert-title {
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        
+        .alert-meta {
+            font-size: 0.9em;
+            color: #718096;
+        }
+        
+        .alert-score {
+            background: #4299e1;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-size: 0.8em;
+            font-weight: bold;
+        }
+        
+        .status-indicator {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            margin-right: 8px;
+        }
+        
+        .status-online {
+            background: #48bb78;
+        }
+        
+        .status-offline {
+            background: #e53e3e;
+        }
+        
+        .status-warning {
+            background: #ed8936;
+        }
+        
+        .controls {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+        
+        .button {
+            background: #4299e1;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1em;
+            margin-right: 10px;
+            transition: background 0.3s ease;
+        }
+        
+        .button:hover {
+            background: #3182ce;
+        }
+        
+        .button.secondary {
+            background: #718096;
+        }
+        
+        .button.secondary:hover {
+            background: #4a5568;
+        }
+        
+        .footer {
+            text-align: center;
+            color: white;
+            opacity: 0.8;
+            margin-top: 40px;
+        }
+        
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #4299e1;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .error {
+            background: #fed7d7;
+            color: #c53030;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        
+        .ws-status {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: white;
+            padding: 10px 15px;
+            border-radius: 25px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🌊 ClimateDesk</h1>
+            <p>Real-time Climate Hazard Alert System</p>
+        </div>
+        
+        <div class="controls">
+            <button class="button" onclick="refreshData()">
+                <span id="refresh-icon">🔄</span> Refresh Data
+            </button>
+            <button class="button secondary" onclick="toggleWebSocket()">
+                <span id="ws-icon">📡</span> <span id="ws-text">Connect Live Updates</span>
+            </button>
+            <button class="button secondary" onclick="exportData()">
+                📊 Export Data
+            </button>
+        </div>
+        
+        <div id="error-container"></div>
+        
+        <div class="dashboard">
+            <!-- System Stats Card -->
+            <div class="card">
+                <h3>📈 System Statistics</h3>
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <div class="stat-number" id="total-alerts">-</div>
+                        <div class="stat-label">Total Alerts</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number" id="active-alerts">-</div>
+                        <div class="stat-label">Active Alerts</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number" id="alerts-24h">-</div>
+                        <div class="stat-label">Alerts (24h)</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number" id="deliveries-24h">-</div>
+                        <div class="stat-label">Deliveries (24h)</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Service Status Card -->
+            <div class="card">
+                <h3>🔧 Service Status</h3>
+                <div id="service-status">
+                    <div style="margin-bottom: 10px;">
+                        <span class="status-indicator status-online"></span>
+                        <strong>API Service:</strong> <span id="api-status">Online</span>
+                    </div>
+                    <div style="margin-bottom: 10px;">
+                        <span class="status-indicator" id="sms-indicator"></span>
+                        <strong>SMS Service:</strong> <span id="sms-status">Checking...</span>
+                    </div>
+                    <div style="margin-bottom: 10px;">
+                        <span class="status-indicator" id="telegram-indicator"></span>
+                        <strong>Telegram Bot:</strong> <span id="telegram-status">Checking...</span>
+                    </div>
+                    <div>
+                        <span class="status-indicator" id="ivr-indicator"></span>
+                        <strong>IVR Service:</strong> <span id="ivr-status">Checking...</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Recent Alerts Card -->
+            <div class="card" style="grid-column: 1 / -1;">
+                <h3>🚨 Recent Alerts</h3>
+                <div id="recent-alerts">
+                    <div class="loading"></div> Loading alerts...
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="ws-status" id="ws-status">
+        <span class="status-indicator status-offline" id="ws-indicator"></span>
+        <span id="ws-status-text">WebSocket Disconnected</span>
+    </div>
+    
+    <div class="footer">
+        <p>&copy; 2024 ClimateDesk - Keeping communities informed and safe</p>
+    </div>
+
+    <script>
+        let apiBaseUrl = 'http://localhost:8080/v1';
+        let wsUrl = 'ws://localhost:8081/v1/stream';
+        let websocket = null;
+        let isConnecting = false;
+        
+        // Initialize dashboard
+        document.addEventListener('DOMContentLoaded', function() {
+            refreshData();
+            updateServiceStatus();
+        });
+        
+        // Refresh all data
+        async function refreshData() {
+            const refreshIcon = document.getElementById('refresh-icon');
+            refreshIcon.style.transform = 'rotate(360deg)';
+            refreshIcon.style.transition = 'transform 0.5s ease';
+            
+            try {
+                await Promise.all([
+                    loadSystemStats(),
+                    loadRecentAlerts()
+                ]);
+                clearError();
+            } catch (error) {
+                showError('Failed to refresh data: ' + error.message);
+            }
+            
+            setTimeout(() => {
+                refreshIcon.style.transform = 'rotate(0deg)';
+            }, 500);
+        }
+        
+        // Load system statistics
+        async function loadSystemStats() {
+            try {
+                const response = await fetch(`${apiBaseUrl}/stats`);
+                if (!response.ok) {
+                    throw new Error(`HTTP ${response.status}`);
+                }
+                
+                const stats = await response.json();
+                
+                document.getElementById('total-alerts').textContent = stats.totalAlerts || 0;
+                document.getElementById('active-alerts').textContent = stats.activeAlerts || 0;
+                document.getElementById('alerts-24h').textContent = stats.alertsLast24h || 0;
+                document.getElementById('deliveries-24h').textContent = stats.deliveriesLast24h || 0;
+                
+            } catch (error) {
+                console.error('Failed to load stats:', error);
+                // Show placeholder values
+                document.getElementById('total-alerts').textContent = '?';
+                document.getElementById('active-alerts').textContent = '?';
+                document.getElementById('alerts-24h').textContent = '?';
+                document.getElementById('deliveries-24h').textContent = '?';
+            }
+        }
+        
+        // Load recent alerts
+        async function loadRecentAlerts() {
+            try {
+                const response = await fetch(`${apiBaseUrl}/alerts?limit=10`);
+                if (!response.ok) {
+                    throw new Error(`HTTP ${response.status}`);
+                }
+                
+                const data = await response.json();
+                displayAlerts(data.alerts || []);
+                
+            } catch (error) {
+                console.error('Failed to load alerts:', error);
+                document.getElementById('recent-alerts').innerHTML = 
+                    '<div class="error">Failed to load alerts: ' + error.message + '</div>';
+            }
+        }
+        
+        // Display alerts in the UI
+        function displayAlerts(alerts) {
+            const container = document.getElementById('recent-alerts');
+            
+            if (alerts.length === 0) {
+                container.innerHTML = '<p style="text-align: center; color: #718096;">No alerts found</p>';
+                return;
+            }
+            
+            const html = alerts.map(alert => {
+                const levelClass = `alert-${alert.level.toLowerCase()}`;
+                const icon = getAlertIcon(alert.alertType);
+                const timeAgo = getTimeAgo(alert.issuedAt);
+                
+                return `
+                    <div class="alert-item ${levelClass}">
+                        <div class="alert-icon">${icon}</div>
+                        <div class="alert-content">
+                            <div class="alert-title">${alert.headlines.en}</div>
+                            <div class="alert-meta">
+                                ${alert.level} • ${alert.alertType} • ${timeAgo}
+                            </div>
+                        </div>
+                        <div class="alert-score">${alert.score}/100</div>
+                    </div>
+                `;
+            }).join('');
+            
+            container.innerHTML = html;
+        }
+        
+        // Get icon for alert type
+        function getAlertIcon(alertType) {
+            const icons = {
+                'RAIN': '🌧️',
+                'FLOOD': '🌊',
+                'HEAT': '🌡️',
+                'AQI': '🏭'
+            };
+            return icons[alertType] || '⚠️';
+        }
+        
+        // Get time ago string
+        function getTimeAgo(timestamp) {
+            const now = new Date();
+            const time = new Date(timestamp);
+            const diffMs = now - time;
+            const diffMins = Math.floor(diffMs / 60000);
+            const diffHours = Math.floor(diffMins / 60);
+            const diffDays = Math.floor(diffHours / 24);
+            
+            if (diffMins < 1) return 'Just now';
+            if (diffMins < 60) return `${diffMins}m ago`;
+            if (diffHours < 24) return `${diffHours}h ago`;
+            return `${diffDays}d ago`;
+        }
+        
+        // Update service status
+        async function updateServiceStatus() {
+            try {
+                // Check API health
+                const healthResponse = await fetch(`${apiBaseUrl}/health`);
+                document.getElementById('api-status').textContent = 
+                    healthResponse.ok ? 'Online' : 'Offline';
+                
+                // Note: In a real implementation, you would have specific endpoints
+                // to check individual service status
+                document.getElementById('sms-status').textContent = 'Unknown';
+                document.getElementById('sms-indicator').className = 'status-indicator status-warning';
+                
+                document.getElementById('telegram-status').textContent = 'Unknown';
+                document.getElementById('telegram-indicator').className = 'status-indicator status-warning';
+                
+                document.getElementById('ivr-status').textContent = 'Unknown';
+                document.getElementById('ivr-indicator').className = 'status-indicator status-warning';
+                
+            } catch (error) {
+                console.error('Failed to check service status:', error);
+                document.getElementById('api-status').textContent = 'Error';
+            }
+        }
+        
+        // Toggle WebSocket connection
+        function toggleWebSocket() {
+            if (websocket && websocket.readyState === WebSocket.OPEN) {
+                disconnectWebSocket();
+            } else {
+                connectWebSocket();
+            }
+        }
+        
+        // Connect to WebSocket
+        function connectWebSocket() {
+            if (isConnecting) return;
+            
+            isConnecting = true;
+            document.getElementById('ws-text').textContent = 'Connecting...';
+            
+            try {
+                websocket = new WebSocket(wsUrl);
+                
+                websocket.onopen = function() {
+                    console.log('WebSocket connected');
+                    isConnecting = false;
+                    updateWebSocketStatus('connected');
+                    
+                    // Subscribe to all areas for demo
+                    const subscribeMessage = {
+                        type: 'subscribe',
+                        areaIds: ['colombo_1', 'colombo_2', 'colombo_3'],
+                        levels: ['ADVISORY', 'WATCH', 'WARNING'],
+                        types: ['RAIN', 'FLOOD', 'HEAT', 'AQI']
+                    };
+                    websocket.send(JSON.stringify(subscribeMessage));
+                };
+                
+                websocket.onmessage = function(event) {
+                    try {
+                        const message = JSON.parse(event.data);
+                        handleWebSocketMessage(message);
+                    } catch (error) {
+                        console.error('Failed to parse WebSocket message:', error);
+                    }
+                };
+                
+                websocket.onclose = function() {
+                    console.log('WebSocket disconnected');
+                    isConnecting = false;
+                    updateWebSocketStatus('disconnected');
+                };
+                
+                websocket.onerror = function(error) {
+                    console.error('WebSocket error:', error);
+                    isConnecting = false;
+                    updateWebSocketStatus('error');
+                };
+                
+            } catch (error) {
+                console.error('Failed to connect WebSocket:', error);
+                isConnecting = false;
+                updateWebSocketStatus('error');
+            }
+        }
+        
+        // Disconnect WebSocket
+        function disconnectWebSocket() {
+            if (websocket) {
+                websocket.close();
+                websocket = null;
+            }
+            updateWebSocketStatus('disconnected');
+        }
+        
+        // Handle WebSocket messages
+        function handleWebSocketMessage(message) {
+            console.log('WebSocket message:', message);
+            
+            switch (message.type) {
+                case 'welcome':
+                    console.log('WebSocket welcome:', message);
+                    break;
+                    
+                case 'subscription_confirmed':
+                    console.log('Subscription confirmed:', message);
+                    break;
+                    
+                case 'alert':
+                    console.log('New alert received:', message.alert);
+                    // Refresh alerts to show the new one
+                    loadRecentAlerts();
+                    // Show notification
+                    showNotification('New Alert', message.alert.headlines.en);
+                    break;
+                    
+                case 'error':
+                    console.error('WebSocket error:', message);
+                    showError('WebSocket error: ' + message.message);
+                    break;
+            }
+        }
+        
+        // Update WebSocket status indicator
+        function updateWebSocketStatus(status) {
+            const indicator = document.getElementById('ws-indicator');
+            const statusText = document.getElementById('ws-status-text');
+            const wsText = document.getElementById('ws-text');
+            const wsIcon = document.getElementById('ws-icon');
+            
+            switch (status) {
+                case 'connected':
+                    indicator.className = 'status-indicator status-online';
+                    statusText.textContent = 'WebSocket Connected';
+                    wsText.textContent = 'Disconnect Live Updates';
+                    wsIcon.textContent = '🔌';
+                    break;
+                case 'disconnected':
+                    indicator.className = 'status-indicator status-offline';
+                    statusText.textContent = 'WebSocket Disconnected';
+                    wsText.textContent = 'Connect Live Updates';
+                    wsIcon.textContent = '📡';
+                    break;
+                case 'error':
+                    indicator.className = 'status-indicator status-warning';
+                    statusText.textContent = 'WebSocket Error';
+                    wsText.textContent = 'Retry Connection';
+                    wsIcon.textContent = '⚠️';
+                    break;
+            }
+        }
+        
+        // Show error message
+        function showError(message) {
+            const container = document.getElementById('error-container');
+            container.innerHTML = `<div class="error">${message}</div>`;
+            setTimeout(() => clearError(), 5000);
+        }
+        
+        // Clear error message
+        function clearError() {
+            document.getElementById('error-container').innerHTML = '';
+        }
+        
+        // Show browser notification
+        function showNotification(title, body) {
+            if ('Notification' in window && Notification.permission === 'granted') {
+                new Notification(title, {
+                    body: body,
+                    icon: '/favicon.ico'
+                });
+            } else if ('Notification' in window && Notification.permission !== 'denied') {
+                Notification.requestPermission().then(permission => {
+                    if (permission === 'granted') {
+                        new Notification(title, {
+                            body: body,
+                            icon: '/favicon.ico'
+                        });
+                    }
+                });
+            }
+        }
+        
+        // Export data functionality
+        function exportData() {
+            // This would implement data export functionality
+            alert('Export functionality would be implemented here');
+        }
+        
+        // Auto-refresh data every 30 seconds
+        setInterval(() => {
+            if (!document.hidden) {
+                loadSystemStats();
+                loadRecentAlerts();
+            }
+        }, 30000);
+        
+        // Request notification permission on load
+        if ('Notification' in window && Notification.permission === 'default') {
+            Notification.requestPermission();
+        }
+    </script>
+</body>
+</html>

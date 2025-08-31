@@ -1,0 +1,194 @@
+# Environment and Configuration Files
+.env
+.env.local
+.env.development
+.env.staging
+.env.production
+application.toml
+config/application.toml
+
+# Ballerina specific files
+target/
+.ballerina/
+Config.toml
+*.jar
+
+# Ballerina build and cache
+build/
+cache/
+.idea/
+*.log
+
+# Database files (if using local development)
+*.db
+*.sqlite
+*.sqlite3
+data/
+postgres-data/
+
+# Docker volumes and data
+docker-compose.override.yml
+.docker/
+volumes/
+
+# IDE and Editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# Node.js (if any frontend tooling)
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+package-lock.json
+yarn.lock
+
+# Logs
+logs/
+*.log
+log/
+*.out
+
+# Runtime and temporary files
+tmp/
+temp/
+.tmp/
+pid
+*.pid
+*.seed
+*.pid.lock
+
+# Test coverage and reports
+coverage/
+.nyc_output
+test-results/
+*.lcov
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Backup files
+*.bak
+*.backup
+*.old
+*.orig
+
+# Secrets and keys
+*.pem
+*.key
+*.crt
+*.p12
+*.jks
+secrets/
+keys/
+
+# Generated documentation
+docs/generated/
+api-docs/
+
+# Compiled binaries
+*.exe
+*.dll
+*.so
+*.dylib
+
+# Archives
+*.tar.gz
+*.zip
+*.rar
+*.7z
+
+# Local development overrides
+docker-compose.local.yml
+local-config/
+dev-data/
+
+# Monitoring and observability data
+grafana-data/
+prometheus-data/
+jaeger-data/
+
+# IDE workspace files
+*.code-workspace
+.project
+.settings/
+.classpath
+
+# Maven (if used for Java dependencies)
+target/
+pom.xml.tag
+pom.xml.releaseBackup
+pom.xml.versionsBackup
+pom.xml.next
+release.properties
+dependency-reduced-pom.xml
+buildNumber.properties
+.mvn/timing.properties
+
+# Gradle (if used)
+.gradle/
+build/
+gradle-app.setting
+!gradle-wrapper.jar
+!gradle-wrapper.properties
+
+# JetBrains IDEs
+.idea/
+*.iws
+*.iml
+*.ipr
+out/
+
+# Eclipse IDE
+.metadata
+bin/
+tmp/
+*.tmp
+*.bak
+*.swp
+*~.nib
+local.properties
+.settings/
+.loadpath
+.recommenders
+.project
+.externalToolBuilders/
+.cproject
+.autotools
+.factorypath
+.buildpath
+.target
+.tern-project
+.texlipse
+.springBeans
+.recommenders/
+.apt_generated/
+.apt_generated_test/
+
+# Local development certificates
+localhost.crt
+localhost.key
+cert/
+certificates/
+
+# Performance and profiling
+*.hprof
+*.prof
+
+# Application specific
+# Add any application-specific patterns here
+uploads/
+downloads/
+cache/
+sessions/
